@@ -383,12 +383,27 @@
       padding: 18px 12px;
     }
 
-    .side-nav div {
+    .nav-btn {
+      width: 100%;
+      display: block;
       padding: 11px 12px;
+      border: 0;
       border-radius: 12px;
       margin-bottom: 7px;
+      background: transparent;
+      color: inherit;
+      text-align: left;
+      font: inherit;
       font-size: 13px;
       font-weight: 700;
+      cursor: pointer;
+      transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255,255,255,0.08);
+      color: white;
+      transform: translateX(2px);
     }
 
     .side-nav .active {
@@ -673,12 +688,12 @@
           </div>
           <div class="mock-body">
             <nav class="side-nav" aria-label="Demo navigation">
-              <div class="active">Overview</div>
-              <div>Dispatch</div>
-              <div>Operations</div>
-              <div>Logistics</div>
-              <div>Finance</div>
-              <div>Command</div>
+              <button class="nav-btn active" type="button" data-section="overview">Overview</button>
+              <button class="nav-btn" type="button" data-section="dispatch">Dispatch</button>
+              <button class="nav-btn" type="button" data-section="operations">Operations</button>
+              <button class="nav-btn" type="button" data-section="logistics">Logistics</button>
+              <button class="nav-btn" type="button" data-section="finance">Finance</button>
+              <button class="nav-btn" type="button" data-section="command">Command</button>
             </nav>
             <div class="dashboard">
               <div class="metric-grid">
@@ -784,51 +799,118 @@
   </main>
 
   <script>
-    const steps = [
-      {
-        title: "1. Change Detected",
-        description: "A real-world change occurs across a team, asset, workflow, or operating condition. The demo shows the visible outcome, not the underlying implementation.",
-        status: "Live Alignment",
-        metrics: ["Active", "12:47", "18", "On Track"]
+    const sections = {
+      overview: {
+        nav: "Overview",
+        topLabel: "PAIXBLOX Operational Overview",
+        steps: [
+          { title: "1. Change Detected", short: "Start with operational reality.", description: "A real-world change occurs across a team, asset, workflow, or operating condition. The demo shows the visible outcome, not the underlying implementation.", status: "Live Alignment", metrics: ["Active", "12:47", "18", "On Track"] },
+          { title: "2. Views Aligned", short: "Teams work from the same current context.", description: "Relevant teams see updated operational context automatically, reducing manual coordination and repeated status checks.", status: "Views Updated", metrics: ["Aligned", "08:12", "24", "Current"] },
+          { title: "3. Access Protected", short: "Authorized users see what matters.", description: "Information is presented according to role, authorization, and context. Value is visible while sensitive internals remain protected.", status: "Vault Verified", metrics: ["Protected", "06:34", "24", "Authorized"] },
+          { title: "4. Continuity Preserved", short: "Operations stay effective through degraded conditions.", description: "Teams continue operating in degraded or disconnected environments with fewer delays and less dependency on perfect connectivity.", status: "Continuity Mode", metrics: ["Stable", "04:50", "24", "Resilient"] },
+          { title: "5. Decision Ready", short: "Outputs support faster action.", description: "Leaders and operators act from a consistent operational picture, improving confidence, response speed, and mission effectiveness.", status: "Decision Ready", metrics: ["Ready", "02:18", "24", "Complete"] }
+        ]
       },
-      {
-        title: "2. Views Aligned",
-        description: "Relevant teams see updated operational context automatically, reducing the need for manual coordination and repeated status checks.",
-        status: "Views Updated",
-        metrics: ["Aligned", "08:12", "24", "Current"]
+      dispatch: {
+        nav: "Dispatch",
+        topLabel: "PAIXBLOX Dispatch View",
+        steps: [
+          { title: "1. Request Received", short: "New task enters the queue.", description: "A service, field, or mission request appears with enough context for dispatch to understand priority and location.", status: "Request Intake", metrics: ["Queued", "03:21", "6", "New"] },
+          { title: "2. Priority Ranked", short: "Urgency is made visible.", description: "The request is ranked against active workload, availability, risk, and operational impact.", status: "Priority Set", metrics: ["High", "02:58", "6", "Ranked"] },
+          { title: "3. Unit Assigned", short: "Best-fit response is selected.", description: "Available people, assets, or teams are aligned to the request without exposing internal routing logic.", status: "Unit Assigned", metrics: ["Assigned", "02:11", "3", "Matched"] },
+          { title: "4. Route Confirmed", short: "Movement is coordinated.", description: "The response path and handoff points are confirmed so dispatch, field teams, and command stay aligned.", status: "Route Active", metrics: ["En Route", "01:32", "3", "Clear"] },
+          { title: "5. Handoff Logged", short: "Outcome is captured.", description: "The visible result is recorded for continuity, accountability, and the next operational decision.", status: "Handoff Logged", metrics: ["Logged", "00:47", "3", "Closed"] }
+        ]
       },
-      {
-        title: "3. Access Protected",
-        description: "Information is presented according to role, authorization, and context. The value is visible while sensitive internals remain protected.",
-        status: "Vault Verified",
-        metrics: ["Protected", "06:34", "24", "Authorized"]
+      operations: {
+        nav: "Operations",
+        topLabel: "PAIXBLOX Operations View",
+        steps: [
+          { title: "1. Workload Mapped", short: "Active work becomes visible.", description: "Current tasks, owners, constraints, and dependencies are surfaced in one operational picture.", status: "Workload Visible", metrics: ["Mapped", "14:20", "31", "Open"] },
+          { title: "2. Constraints Flagged", short: "Risks are highlighted early.", description: "Capacity gaps, blocked tasks, and delayed dependencies are identified before they become larger failures.", status: "Constraints Flagged", metrics: ["3 Risks", "11:05", "29", "Watch"] },
+          { title: "3. Resources Balanced", short: "Teams are adjusted.", description: "Operational load is redistributed across teams, assets, or workflows to preserve momentum.", status: "Balancing", metrics: ["Balanced", "07:40", "29", "Improving"] },
+          { title: "4. Status Synced", short: "Everyone sees the same state.", description: "Updates are reflected across relevant views so teams stop working from stale information.", status: "Status Synced", metrics: ["Synced", "04:18", "31", "Current"] },
+          { title: "5. Execution Clear", short: "Next actions are obvious.", description: "Operators can move forward with clearer assignments, fewer handoffs, and fewer reconciliation loops.", status: "Execution Ready", metrics: ["Ready", "01:55", "31", "Clear"] }
+        ]
       },
-      {
-        title: "4. Continuity Preserved",
-        description: "Teams continue operating in degraded or disconnected environments with fewer delays and less dependency on perfect connectivity.",
-        status: "Continuity Mode",
-        metrics: ["Stable", "04:50", "24", "Resilient"]
+      logistics: {
+        nav: "Logistics",
+        topLabel: "PAIXBLOX Logistics View",
+        steps: [
+          { title: "1. Asset Need Identified", short: "Demand is detected.", description: "A material, vehicle, equipment, or supply requirement is recognized in the operational flow.", status: "Need Detected", metrics: ["Needed", "09:44", "12", "Open"] },
+          { title: "2. Availability Checked", short: "Inventory context appears.", description: "Available assets, locations, readiness, and constraints are surfaced for authorized roles.", status: "Inventory Checked", metrics: ["Available", "07:13", "8", "Verified"] },
+          { title: "3. Movement Planned", short: "Delivery path is aligned.", description: "The movement plan connects the asset, owner, destination, and expected timing in a shared view.", status: "Movement Planned", metrics: ["Planned", "05:22", "8", "Scheduled"] },
+          { title: "4. Chain Protected", short: "Access remains controlled.", description: "Sensitive logistics details remain limited to the roles that need them while status remains usable.", status: "Chain Protected", metrics: ["Protected", "03:19", "8", "Controlled"] },
+          { title: "5. Fulfillment Confirmed", short: "Completion is captured.", description: "The fulfilled requirement updates the operational picture and reduces downstream uncertainty.", status: "Fulfilled", metrics: ["Complete", "00:58", "8", "Closed"] }
+        ]
       },
-      {
-        title: "5. Decision Ready",
-        description: "Leaders and operators act from a consistent operational picture, improving confidence, response speed, and mission effectiveness.",
-        status: "Decision Ready",
-        metrics: ["Ready", "02:18", "24", "Complete"]
+      finance: {
+        nav: "Finance",
+        topLabel: "PAIXBLOX Finance View",
+        steps: [
+          { title: "1. Cost Signal Captured", short: "Financial impact is visible.", description: "A spend, authorization, invoice, or budget-impacting event appears in context with the operation it supports.", status: "Cost Captured", metrics: ["Pending", "$18.4K", "5", "Review"] },
+          { title: "2. Approval Routed", short: "Authority is matched.", description: "The request is routed to the proper approval role without exposing underlying rules or internal structures.", status: "Approval Routed", metrics: ["Routed", "$18.4K", "3", "Pending"] },
+          { title: "3. Budget Checked", short: "Funding context is verified.", description: "Available budget, policy alignment, and operational need are compared at a capability level.", status: "Budget Checked", metrics: ["Within", "$18.4K", "3", "Verified"] },
+          { title: "4. Exception Flagged", short: "Issues are made clear.", description: "Outliers or missing context are highlighted so finance and operations can resolve them faster.", status: "Exception Review", metrics: ["1 Flag", "$2.1K", "1", "Review"] },
+          { title: "5. Record Closed", short: "Decision is logged.", description: "The finance action is captured for continuity, auditability, and shared operational awareness.", status: "Record Closed", metrics: ["Approved", "$16.3K", "4", "Closed"] }
+        ]
+      },
+      command: {
+        nav: "Command",
+        topLabel: "PAIXBLOX Command View",
+        steps: [
+          { title: "1. Situation Reviewed", short: "Leadership sees the picture.", description: "Command receives a consolidated view of status, risk, readiness, and active operational movement.", status: "Situation Review", metrics: ["Review", "05:00", "42", "Live"] },
+          { title: "2. Risk Compared", short: "Tradeoffs are visible.", description: "Operational choices are compared against urgency, capacity, exposure, and continuity requirements.", status: "Risk Compared", metrics: ["Medium", "04:10", "42", "Assess"] },
+          { title: "3. Authority Confirmed", short: "Decision rights are clear.", description: "The right leader, role, or authority is tied to the action so decisions do not stall.", status: "Authority Confirmed", metrics: ["Confirmed", "03:04", "42", "Authorized"] },
+          { title: "4. Action Released", short: "Direction moves outward.", description: "The command decision is translated into visible operational updates for the teams who need to act.", status: "Action Released", metrics: ["Released", "01:42", "42", "Active"] },
+          { title: "5. Outcome Monitored", short: "Progress stays visible.", description: "Command can monitor execution, exceptions, and continuity without needing to expose protected internals.", status: "Monitoring", metrics: ["Tracking", "00:36", "42", "Stable"] }
+        ]
       }
-    ];
+    };
 
+    const navButtons = document.querySelectorAll('.nav-btn');
     const stepButtons = document.querySelectorAll('.step-btn');
     const flowItems = document.querySelectorAll('.flow-item');
+    const mockTopLabel = document.querySelector('.mock-top > span:first-child');
     const title = document.getElementById('stepTitle');
     const description = document.getElementById('stepDescription');
     const statusText = document.getElementById('statusText');
     const metricIds = ['m1', 'm2', 'm3', 'm4'];
+    let currentSection = 'overview';
     let currentStep = 0;
     let timer;
 
+    function renderSection(sectionKey, stepIndex = 0) {
+      currentSection = sectionKey;
+      currentStep = stepIndex;
+      const section = sections[sectionKey];
+
+      mockTopLabel.textContent = section.topLabel;
+
+      navButtons.forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.section === sectionKey);
+      });
+
+      stepButtons.forEach((btn, index) => {
+        const step = section.steps[index];
+        btn.dataset.step = index;
+        btn.querySelector('strong').textContent = step.title.replace(/^\d+\.\s*/, '');
+        btn.querySelector('span').textContent = step.short;
+      });
+
+      flowItems.forEach((item, index) => {
+        const step = section.steps[index];
+        item.dataset.step = index;
+        item.querySelector('h3').textContent = step.title.replace(/^\d+\.\s*/, '');
+        item.querySelector('p').textContent = step.short;
+      });
+
+      setStep(stepIndex);
+    }
+
     function setStep(index) {
       currentStep = index;
-      const step = steps[index];
+      const step = sections[currentSection].steps[index];
       title.textContent = step.title;
       description.textContent = step.description;
       statusText.textContent = step.status;
@@ -844,9 +926,16 @@
     function startAutoPlay() {
       clearInterval(timer);
       timer = setInterval(() => {
-        setStep((currentStep + 1) % steps.length);
+        setStep((currentStep + 1) % sections[currentSection].steps.length);
       }, 3800);
     }
+
+    navButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        renderSection(btn.dataset.section, 0);
+        startAutoPlay();
+      });
+    });
 
     stepButtons.forEach(btn => {
       btn.addEventListener('click', () => {
@@ -862,6 +951,7 @@
       });
     });
 
+    renderSection('overview', 0);
     startAutoPlay();
   </script>
 </body>
