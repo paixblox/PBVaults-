@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PAIXBLOX Interactive Demo | Protected Operational Continuity</title>
+  <meta name="description" content="A high-level interactive PAIXBLOX concept demo showing operational alignment, vault authority, and continuity without exposing core IP." />
+  <style>
+    :root {
+      --navy: #07162e;
+      --blue: #0757c8;
+      --blue-2: #0a7cff;
+      --gold: #d99005;
+      --green: #257a42;
+      --purple: #5d3fb3;
+      --red: #c81717;
+      --ink: #071224;
+      --muted: #647084;
+      --line: #d7deea;
+      --soft: #f4f7fb;
+      --white: #ffffff;
+      --shadow: 0 24px 60px rgba(7, 22, 46, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top right, rgba(7, 124, 255, 0.12), transparent 34%),
+        radial-gradient(circle at top left, rgba(217, 144, 5, 0.10), transparent 32%),
+        linear-gradient(180deg, #f8fbff 0%, #eef3f9 100%);
+    }
+
+    a { color: inherit; }
+
+    .page {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 28px 20px 48px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+      min-height: 620px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1px solid rgba(7, 87, 200, 0.18);
+      background: rgba(255, 255, 255, 0.78);
+      border-radius: 999px;
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      box-shadow: 0 10px 30px rgba(7, 22, 46, 0.06);
+    }
+
+    h1 {
+      margin: 22px 0 12px;
+      font-size: clamp(48px, 8vw, 104px);
+      line-height: 0.92;
+      letter-spacing: -0.06em;
+      text-transform: uppercase;
+    }
+
+    h1 span { display: block; }
+    .blue { color: var(--blue); }
+    .gold { color: var(--gold); }
+
+    .hero-copy {
+      max-width: 650px;
+      color: #1d2b42;
+      font-size: clamp(18px, 2vw, 25px);
+      line-height: 1.35;
+      margin: 0 0 26px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 50px;
+      padding: 0 20px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+    }
+
+    .button:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(7, 22, 46, 0.14); }
+    .button.primary { background: var(--navy); color: white; }
+    .button.secondary { background: white; color: var(--navy); border-color: var(--line); }
+
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .trust-card {
+      background: rgba(255, 255, 255, 0.76);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 12px 32px rgba(7, 22, 46, 0.06);
+    }
+
+    .trust-card strong {
+      display: block;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 8px 0 4px;
+      color: var(--navy);
+    }
+
+    .trust-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: inline-grid;
+      place-items: center;
+      color: white;
+      font-size: 22px;
+      font-weight: 900;
+    }
+
+    .icon.blue-bg { background: var(--blue); }
+    .icon.gold-bg { background: var(--gold); }
+    .icon.green-bg { background: var(--green); }
+    .icon.purple-bg { background: var(--purple); }
+
+    .visual-stage {
+      position: relative;
+      min-height: 530px;
+      display: grid;
+      place-items: center;
+    }
+
+    .vault {
+      position: relative;
+      width: min(92vw, 470px);
+      height: 470px;
+      border-radius: 38px;
+      background: linear-gradient(135deg, #12375f 0%, #e9eef5 49%, #2a2d31 51%, #d18c16 100%);
+      box-shadow: var(--shadow), inset 0 0 0 2px rgba(255,255,255,0.6);
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .vault::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border-radius: 28px;
+      background: linear-gradient(90deg, rgba(2,20,49,0.92) 0 50%, rgba(20,23,27,0.92) 50% 100%);
+      box-shadow: inset 0 0 0 2px rgba(255,255,255,0.16);
+      z-index: 1;
+    }
+
+    .vault::after {
+      content: "";
+      position: absolute;
+      top: -40px;
+      left: -40px;
+      width: 270px;
+      height: 270px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(10,124,255,0.44), transparent 66%);
+      filter: blur(3px);
+      z-index: 0;
+    }
+
+    .vault-left, .vault-right {
+      position: absolute;
+      z-index: 2;
+      inset: 40px auto 40px 40px;
+      width: calc(50% - 50px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      color: white;
+      text-align: center;
+    }
+
+    .vault-right {
+      left: auto;
+      right: 40px;
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 48px);
+      gap: 14px;
+    }
+
+    .mini-grid div {
+      height: 48px;
+      border: 1px solid rgba(60, 169, 255, 0.75);
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: rgba(7, 87, 200, 0.18);
+      box-shadow: 0 0 22px rgba(10, 124, 255, 0.20);
+    }
+
+    .vault-title {
+      font-size: 28px;
+      font-weight: 950;
+      letter-spacing: -0.06em;
+    }
+
+    .vault-title .o { color: var(--gold); }
+
+    .door-wheel {
+      position: relative;
+      width: 160px;
+      height: 160px;
+      border: 12px solid #b7bec7;
+      border-radius: 50%;
+      box-shadow: inset 0 0 0 4px #343a42, 0 0 26px rgba(217, 144, 5, 0.38);
+      animation: subtleSpin 8s linear infinite;
+    }
+
+    .door-wheel::before, .door-wheel::after {
+      content: "";
+      position: absolute;
+      background: #aab2bd;
+      border-radius: 999px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .door-wheel::before { width: 122px; height: 12px; }
+    .door-wheel::after { width: 12px; height: 122px; }
+
+    .wheel-center {
+      position: absolute;
+      inset: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #5b626d, #d2d6dc);
+      z-index: 3;
+      border: 3px solid #2e333a;
+    }
+
+    @keyframes subtleSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .pulse-ring {
+      position: absolute;
+      width: 520px;
+      height: 120px;
+      border: 2px solid rgba(10,124,255,0.28);
+      border-radius: 50%;
+      bottom: 14px;
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(0.88); opacity: 0.35; }
+      50% { transform: scale(1.04); opacity: 0.8; }
+    }
+
+    .section {
+      margin-top: 28px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .section-header {
+      padding: 28px 28px 18px;
+      text-align: center;
+    }
+
+    .section-header h2 {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 50px);
+      line-height: 1;
+      letter-spacing: -0.05em;
+      text-transform: uppercase;
+      color: var(--navy);
+    }
+
+    .section-header p {
+      margin: 12px auto 0;
+      max-width: 780px;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.45;
+    }
+
+    .demo-layout {
+      display: grid;
+      grid-template-columns: 1fr 0.78fr;
+      gap: 18px;
+      padding: 0 24px 24px;
+    }
+
+    .mock-app {
+      border: 1px solid #c7d3e5;
+      border-radius: 24px;
+      overflow: hidden;
+      background: white;
+      box-shadow: 0 16px 42px rgba(7, 22, 46, 0.10);
+    }
+
+    .mock-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 18px;
+      background: var(--navy);
+      color: white;
+      font-weight: 900;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.12);
+      font-size: 12px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #38c172;
+      box-shadow: 0 0 0 5px rgba(56,193,114,0.18);
+    }
+
+    .mock-body {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      min-height: 500px;
+    }
+
+    .side-nav {
+      background: #0b1c37;
+      color: #b8c6dc;
+      padding: 18px 12px;
+    }
+
+    .side-nav div {
+      padding: 11px 12px;
+      border-radius: 12px;
+      margin-bottom: 7px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .side-nav .active {
+      background: var(--blue);
+      color: white;
+    }
+
+    .dashboard {
+      padding: 18px;
+      background: #f7f9fc;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .metric {
+      background: white;
+      border: 1px solid #dce4ef;
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .metric small { color: var(--muted); display: block; font-size: 11px; font-weight: 800; }
+    .metric strong { display: block; margin-top: 6px; font-size: 20px; color: var(--navy); }
+
+    .flow-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .flow-item {
+      display: grid;
+      grid-template-columns: 36px 1fr auto;
+      align-items: center;
+      gap: 10px;
+      background: white;
+      border: 1px solid #dce4ef;
+      border-radius: 14px;
+      padding: 12px;
+      transition: transform 180ms ease, border 180ms ease, box-shadow 180ms ease;
+    }
+
+    .flow-item.active {
+      transform: translateX(4px);
+      border-color: rgba(7, 87, 200, 0.45);
+      box-shadow: 0 12px 28px rgba(7, 87, 200, 0.10);
+    }
+
+    .flow-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: #eaf2ff;
+      color: var(--blue);
+      font-weight: 900;
+    }
+
+    .flow-item h3 { margin: 0; font-size: 15px; }
+    .flow-item p { margin: 3px 0 0; color: var(--muted); font-size: 13px; }
+    .badge { font-size: 12px; color: var(--green); font-weight: 900; }
+
+    .control-panel {
+      display: grid;
+      gap: 14px;
+    }
+
+    .panel-card {
+      background: white;
+      border: 1px solid #dce4ef;
+      border-radius: 22px;
+      padding: 18px;
+    }
+
+    .panel-card h3 {
+      margin: 0 0 8px;
+      color: var(--navy);
+      font-size: 20px;
+      letter-spacing: -0.03em;
+    }
+
+    .panel-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .steps {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .step-btn {
+      width: 100%;
+      text-align: left;
+      border: 1px solid #dce4ef;
+      background: #f8fbff;
+      border-radius: 16px;
+      padding: 14px;
+      cursor: pointer;
+      transition: background 180ms ease, border 180ms ease, transform 180ms ease;
+    }
+
+    .step-btn:hover { transform: translateY(-1px); }
+    .step-btn.active {
+      background: #07162e;
+      color: white;
+      border-color: #07162e;
+    }
+
+    .step-btn strong { display: block; font-size: 15px; }
+    .step-btn span { display: block; margin-top: 4px; color: inherit; opacity: 0.76; font-size: 13px; line-height: 1.35; }
+
+    .disclosure {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding: 24px;
+      border-top: 1px solid var(--line);
+    }
+
+    .disclosure-card {
+      border-radius: 22px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      background: white;
+    }
+
+    .disclosure-card h3 {
+      margin: 0 0 8px;
+      text-transform: uppercase;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .disclosure-card ul {
+      margin: 12px 0 0;
+      padding-left: 20px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .final-cta {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: center;
+      padding: 28px;
+      background: var(--navy);
+      color: white;
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .final-cta h2 {
+      margin: 0 0 8px;
+      font-size: clamp(28px, 4vw, 46px);
+      line-height: 1;
+      letter-spacing: -0.05em;
+      text-transform: uppercase;
+    }
+
+    .final-cta p {
+      margin: 0;
+      color: #b9c7da;
+      font-size: 17px;
+      line-height: 1.45;
+      max-width: 760px;
+    }
+
+    .fine-print {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin: 22px 0 0;
+    }
+
+    @media (max-width: 980px) {
+      .hero, .demo-layout, .final-cta { grid-template-columns: 1fr; }
+      .hero { min-height: auto; }
+      .visual-stage { min-height: 460px; }
+      .trust-strip, .metric-grid, .disclosure { grid-template-columns: repeat(2, 1fr); }
+      .final-cta .cta-row { margin-bottom: 0; }
+    }
+
+    @media (max-width: 640px) {
+      .page { padding: 18px 12px 36px; }
+      .vault { width: 340px; height: 340px; border-radius: 28px; }
+      .vault-left, .vault-right { inset: 28px auto 28px 28px; width: calc(50% - 36px); }
+      .vault-right { left: auto; right: 28px; }
+      .mini-grid { grid-template-columns: repeat(2, 34px); gap: 9px; }
+      .mini-grid div { height: 34px; font-size: 13px; }
+      .door-wheel { width: 112px; height: 112px; border-width: 8px; }
+      .door-wheel::before { width: 86px; height: 8px; }
+      .door-wheel::after { width: 8px; height: 86px; }
+      .wheel-center { inset: 34px; }
+      .pulse-ring { width: 360px; }
+      .trust-strip, .metric-grid, .disclosure { grid-template-columns: 1fr; }
+      .mock-body { grid-template-columns: 1fr; }
+      .side-nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero" id="top">
+      <div>
+        <div class="eyebrow">PAIXBLOX Concept Demo</div>
+        <h1>
+          <span>One System.</span>
+          <span class="blue">Automation.</span>
+          <span class="gold">Vault Control.</span>
+        </h1>
+        <p class="hero-copy">
+          See how PAIXBLOX can support operational alignment, protected access, and continuity across teams without exposing the core implementation.
+        </p>
+        <div class="cta-row">
+          <a class="button primary" href="#demo">Launch the Interactive Demo →</a>
+          <a class="button secondary" href="mailto:YOUR_EMAIL_HERE?subject=PAIXBLOX%20Demo%20Request&body=I%27d%20like%20to%20dive%20deeper%20into%20the%20PAIXBLOX%20concept%20demo.">Dive Deeper by Email</a>
+        </div>
+
+        <div class="trust-strip" aria-label="Core benefit summary">
+          <div class="trust-card">
+            <span class="icon blue-bg">↻</span>
+            <strong>Aligned</strong>
+            <p>Every operational view stays current as conditions change.</p>
+          </div>
+          <div class="trust-card">
+            <span class="icon gold-bg">▣</span>
+            <strong>Protected</strong>
+            <p>Access is controlled by role, context, and authorization.</p>
+          </div>
+          <div class="trust-card">
+            <span class="icon green-bg">✓</span>
+            <strong>Continuous</strong>
+            <p>Fewer handoffs, fewer delays, faster response.</p>
+          </div>
+          <div class="trust-card">
+            <span class="icon purple-bg">◎</span>
+            <strong>Disconnected</strong>
+            <p>Designed for real-world conditions, including offline operation.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="visual-stage" aria-hidden="true">
+        <div class="pulse-ring"></div>
+        <div class="vault">
+          <div class="vault-left">
+            <div class="mini-grid">
+              <div>👥</div><div>☑</div><div>▦</div><div>$</div>
+            </div>
+            <div class="vault-title">PAIXBL<span class="o">O</span>X</div>
+            <small>Operational alignment layer</small>
+          </div>
+          <div class="vault-right">
+            <div class="door-wheel"><div class="wheel-center"></div></div>
+            <small>Vault authority</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="demo">
+      <div class="section-header">
+        <h2>Protected Operational Continuity</h2>
+        <p>This interactive walkthrough demonstrates the process at a capability level: what changes, who benefits, and how value is delivered without revealing internal mechanics.</p>
+      </div>
+
+      <div class="demo-layout">
+        <div class="mock-app">
+          <div class="mock-top">
+            <span>PAIXBLOX Operational Overview</span>
+            <span class="status-pill"><span class="dot"></span><span id="statusText">Live Alignment</span></span>
+          </div>
+          <div class="mock-body">
+            <nav class="side-nav" aria-label="Demo navigation">
+              <div class="active">Overview</div>
+              <div>Dispatch</div>
+              <div>Operations</div>
+              <div>Logistics</div>
+              <div>Finance</div>
+              <div>Command</div>
+            </nav>
+            <div class="dashboard">
+              <div class="metric-grid">
+                <div class="metric"><small>Incident Status</small><strong id="m1">Active</strong></div>
+                <div class="metric"><small>Response Time</small><strong id="m2">12:47</strong></div>
+                <div class="metric"><small>Units Aligned</small><strong id="m3">18</strong></div>
+                <div class="metric"><small>System Status</small><strong id="m4">On Track</strong></div>
+              </div>
+
+              <div class="flow-list" id="flowList">
+                <div class="flow-item active" data-step="0">
+                  <div class="flow-icon">1</div>
+                  <div><h3>Change Detected</h3><p>A relevant operational change is recognized.</p></div>
+                  <span class="badge">Current</span>
+                </div>
+                <div class="flow-item" data-step="1">
+                  <div class="flow-icon">2</div>
+                  <div><h3>Views Aligned</h3><p>Relevant teams receive updated operational context.</p></div>
+                  <span class="badge">Ready</span>
+                </div>
+                <div class="flow-item" data-step="2">
+                  <div class="flow-icon">3</div>
+                  <div><h3>Access Protected</h3><p>Information is surfaced only to authorized roles.</p></div>
+                  <span class="badge">Verified</span>
+                </div>
+                <div class="flow-item" data-step="3">
+                  <div class="flow-icon">4</div>
+                  <div><h3>Continuity Preserved</h3><p>Operations continue even when connectivity is degraded.</p></div>
+                  <span class="badge">Stable</span>
+                </div>
+                <div class="flow-item" data-step="4">
+                  <div class="flow-icon">5</div>
+                  <div><h3>Decision Ready</h3><p>Leaders act from a consistent operational picture.</p></div>
+                  <span class="badge">Aligned</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="control-panel">
+          <div class="panel-card">
+            <h3 id="stepTitle">1. Change Detected</h3>
+            <p id="stepDescription">A real-world change occurs across a team, asset, workflow, or operating condition. The demo shows the visible outcome, not the underlying implementation.</p>
+            <div class="steps">
+              <button class="step-btn active" data-step="0"><strong>Change Detected</strong><span>Start with operational reality.</span></button>
+              <button class="step-btn" data-step="1"><strong>Views Aligned</strong><span>Teams work from the same current context.</span></button>
+              <button class="step-btn" data-step="2"><strong>Access Protected</strong><span>Only authorized users see what matters to their role.</span></button>
+              <button class="step-btn" data-step="3"><strong>Continuity Preserved</strong><span>Operations stay effective through degraded conditions.</span></button>
+              <button class="step-btn" data-step="4"><strong>Decision Ready</strong><span>Outputs support faster, more confident action.</span></button>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h3>What This Demo Does Not Expose</h3>
+            <p>No source code, internal protocols, proprietary workflows, data structures, models, schemas, or architecture details are shown.</p>
+          </div>
+        </aside>
+      </div>
+
+      <div class="disclosure">
+        <div class="disclosure-card">
+          <h3 class="blue">Operational Alignment</h3>
+          <p>One real-world change updates every relevant operational view.</p>
+          <ul>
+            <li>Fewer handoffs</li>
+            <li>Reduced reconciliation burden</li>
+            <li>Better shared context</li>
+          </ul>
+        </div>
+        <div class="disclosure-card">
+          <h3 class="gold">Vault Authority</h3>
+          <p>Access remains controlled, encrypted, and context-aware.</p>
+          <ul>
+            <li>Authorized users only</li>
+            <li>Role-based visibility</li>
+            <li>Protected operational context</li>
+          </ul>
+        </div>
+        <div class="disclosure-card">
+          <h3 class="green">Operational Continuity</h3>
+          <p>Teams keep working when conditions are imperfect.</p>
+          <ul>
+            <li>Offline-capable experience</li>
+            <li>Degraded environment support</li>
+            <li>Faster operational response</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div>
+        <h2>One Operational Environment.</h2>
+        <p>Aligned by automation. Protected by the vault. Built for real-world operations where continuity, control, and decision velocity matter.</p>
+      </div>
+      <div class="cta-row">
+        <a class="button primary" style="background:#fff;color:#07162e" href="mailto:YOUR_EMAIL_HERE?subject=PAIXBLOX%20Demo%20Request&body=I%27d%20like%20to%20dive%20deeper%20into%20the%20PAIXBLOX%20concept%20demo.">Request Access</a>
+      </div>
+    </section>
+
+    <p class="fine-print">Concept demonstration only. Uses notional scenarios and synthetic examples. Not intended to disclose proprietary architecture, internal methods, or implementation specifics.</p>
+  </main>
+
+  <script>
+    const steps = [
+      {
+        title: "1. Change Detected",
+        description: "A real-world change occurs across a team, asset, workflow, or operating condition. The demo shows the visible outcome, not the underlying implementation.",
+        status: "Live Alignment",
+        metrics: ["Active", "12:47", "18", "On Track"]
+      },
+      {
+        title: "2. Views Aligned",
+        description: "Relevant teams see updated operational context automatically, reducing the need for manual coordination and repeated status checks.",
+        status: "Views Updated",
+        metrics: ["Aligned", "08:12", "24", "Current"]
+      },
+      {
+        title: "3. Access Protected",
+        description: "Information is presented according to role, authorization, and context. The value is visible while sensitive internals remain protected.",
+        status: "Vault Verified",
+        metrics: ["Protected", "06:34", "24", "Authorized"]
+      },
+      {
+        title: "4. Continuity Preserved",
+        description: "Teams continue operating in degraded or disconnected environments with fewer delays and less dependency on perfect connectivity.",
+        status: "Continuity Mode",
+        metrics: ["Stable", "04:50", "24", "Resilient"]
+      },
+      {
+        title: "5. Decision Ready",
+        description: "Leaders and operators act from a consistent operational picture, improving confidence, response speed, and mission effectiveness.",
+        status: "Decision Ready",
+        metrics: ["Ready", "02:18", "24", "Complete"]
+      }
+    ];
+
+    const stepButtons = document.querySelectorAll('.step-btn');
+    const flowItems = document.querySelectorAll('.flow-item');
+    const title = document.getElementById('stepTitle');
+    const description = document.getElementById('stepDescription');
+    const statusText = document.getElementById('statusText');
+    const metricIds = ['m1', 'm2', 'm3', 'm4'];
+    let currentStep = 0;
+    let timer;
+
+    function setStep(index) {
+      currentStep = index;
+      const step = steps[index];
+      title.textContent = step.title;
+      description.textContent = step.description;
+      statusText.textContent = step.status;
+
+      metricIds.forEach((id, i) => {
+        document.getElementById(id).textContent = step.metrics[i];
+      });
+
+      stepButtons.forEach(btn => btn.classList.toggle('active', Number(btn.dataset.step) === index));
+      flowItems.forEach(item => item.classList.toggle('active', Number(item.dataset.step) === index));
+    }
+
+    function startAutoPlay() {
+      clearInterval(timer);
+      timer = setInterval(() => {
+        setStep((currentStep + 1) % steps.length);
+      }, 3800);
+    }
+
+    stepButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        setStep(Number(btn.dataset.step));
+        startAutoPlay();
+      });
+    });
+
+    flowItems.forEach(item => {
+      item.addEventListener('click', () => {
+        setStep(Number(item.dataset.step));
+        startAutoPlay();
+      });
+    });
+
+    startAutoPlay();
+  </script>
+</body>
+</html>
